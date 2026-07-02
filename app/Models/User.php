@@ -9,8 +9,11 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Cart;
+use App\Models\Order;
+use App\Models\UserPoint;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password','role'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -29,4 +32,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function carts() { return $this->hasMany(Cart::class); }
+    public function orders() { return $this->hasMany(Order::class); }
+    public function points() {return $this->hasMany(UserPoint::class);}
+    public function isAdmin() {return $this->role === 'admin';}
+    public function isMember() {return $this->role === 'member';}
 }
